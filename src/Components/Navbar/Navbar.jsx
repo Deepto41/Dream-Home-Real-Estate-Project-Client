@@ -1,7 +1,39 @@
-import React from "react";
-import { NavLink } from "react-router";
+import React, { use, useEffect, useState } from "react";
+import { Link, NavLink, useNavigate } from "react-router";
+import { Authcontext } from "../../Context/Authcontext";
+import Swal from "sweetalert2";
+import { CiLight } from "react-icons/ci";
+import { MdDarkMode } from "react-icons/md";
 
 const Navbar = () => {
+  const { user, logOut } = use(Authcontext);
+  const navigate = useNavigate();
+    const [theme, setTheme] = useState("light");
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
+  const changeTheme = () => {
+    setTheme((p) => (p === "light" ? "dark" : "light"));
+  };
+
+  const handleLogout = () => {
+    logOut();
+    navigate("/")
+      .then(() => {
+        Swal.fire({
+          position: "top-end",
+          icon: "success",
+          title: "Logged out successfully",
+          showConfirmButton: false,
+          timer: 1500,
+        });
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
   const links = (
     <>
       <li className="font-medium text-md mr-2">
@@ -65,17 +97,52 @@ const Navbar = () => {
       </div>
 
       <div className="navbar-end">
+        <div>
+          <button onClick={changeTheme} className=" mr-3">
+              {theme === "light" ? (
+                <CiLight className="mt-2" size="35" />
+              ) : (
+                <MdDarkMode className="mt-2" size="35" />
+              )}
+            </button>
+        </div>
+        {user && (
+          <div className="avatar ">
+            <div className="ring-primary ring-offset-base-100 w-10 rounded-full ring-2 ring-offset-1 mr-3">
+              <img src={user.photoURL} />
+            </div>
+          </div>
+        )}
 
-        <button className="btn bg-[#F9B233] text-white mr-2">
-          <NavLink to="/regester">Regester</NavLink>
-        </button>
+              {user ? (
+            <button
+              className="btn text-white rounded-xl px-4 py-1 bg-black"
+              onClick={handleLogout}
+            >
+              Logout
+            </button>
+          ) : (
+            <div className="flex gap-2">
+              <Link
+                to="/regester"
+                className="btn text-white rounded-xl px-4 py-1 bg-[#F9B233]"
+              >
+                Regester
+              </Link>
 
-        <button className="btn bg-[#00B3F3] text-white">
-          <NavLink to="/login">Login</NavLink>
-        </button>
+              <Link
+                to="/login"
+                className="btn text-white rounded-xl px-4 py-1 bg-[#00B3F3]"
+              >
+                Login
+              </Link>
+            </div>
+          )}
       </div>
     </div>
   );
 };
 
 export default Navbar;
+
+
