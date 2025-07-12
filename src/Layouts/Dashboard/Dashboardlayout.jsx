@@ -1,0 +1,52 @@
+import React, { use } from 'react';
+import { Authcontext } from '../../Context/Authcontext';
+import { Outlet } from 'react-router';
+
+const Dashboardlayout = () => {
+    const { role } = use(Authcontext);
+
+  return (
+    <div className="flex min-h-screen">
+      {/* Sidebar */}
+      <aside className="w-64 bg-base-200 p-4">
+        <h2 className="text-xl font-bold mb-4">Dashboard</h2>
+        <ul className="space-y-2">
+          {role === "user" && (
+            <>
+              <li><Link to="/dashboard/profile">My Profile</Link></li>
+              <li><Link to="/dashboard/wishlist">Wishlist</Link></li>
+              <li><Link to="/dashboard/bought">Property Bought</Link></li>
+              <li><Link to="/dashboard/reviews">My Reviews</Link></li>
+            </>
+          )}
+
+          {role === "agent" && (
+            <>
+              <li><Link to="/dashboard/profile">Agent Profile</Link></li>
+              <li><Link to="/dashboard/add-property">Add Property</Link></li>
+              <li><Link to="/dashboard/my-properties">My Properties</Link></li>
+              <li><Link to="/dashboard/sold-properties">Sold Properties</Link></li>
+              <li><Link to="/dashboard/offers">Requested Properties</Link></li>
+            </>
+          )}
+
+          {role === "admin" && (
+            <>
+              <li><Link to="/dashboard/profile">Admin Profile</Link></li>
+              <li><Link to="/dashboard/manage-properties">Manage Properties</Link></li>
+              <li><Link to="/dashboard/manage-users">Manage Users</Link></li>
+              <li><Link to="/dashboard/manage-reviews">Manage Reviews</Link></li>
+            </>
+          )}
+        </ul>
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex-1 p-6 bg-base-100">
+        <Outlet />
+      </main>
+    </div>
+  );
+};
+
+export default Dashboardlayout;
