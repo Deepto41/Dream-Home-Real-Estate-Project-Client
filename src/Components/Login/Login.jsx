@@ -1,12 +1,18 @@
 import React, { use } from 'react';
 import { Authcontext } from '../../Context/Authcontext';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import Swal from 'sweetalert2';
+import app from '../Firebase/Firebase.config';
+import './login.css'
+import { getAuth, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+
 
 
 const Login = () => {
   const {logIn} = use(Authcontext);
   const navigate = useNavigate();
+    const location = useLocation(); 
+  const from = location.state?.from?.pathname || "/";
 
   const handelLogin = (e) => {
     e.preventDefault();
@@ -27,7 +33,7 @@ const Login = () => {
             timer: 1500,
           });
           e.target.reset();
-          navigate("/");
+           navigate(from, { replace: true });
         }
       })
       .catch((error) => {
@@ -42,34 +48,34 @@ const Login = () => {
       });
   };
 
-//   const handleGoogle = () => {
-//     const provider = new GoogleAuthProvider();
-//     const auth = getAuth(app);
+  const handleGoogle = () => {
+    const provider = new GoogleAuthProvider();
+    const auth = getAuth(app);
 
-//     signInWithPopup(auth, provider)
-//       .then((result) => {
-//         if (result.user) {
-//           Swal.fire({
-//             position: "center",
-//             icon: "success",
-//             title: "Logged in Successfully",
-//             showConfirmButton: false,
-//             timer: 1500,
-//           });
+    signInWithPopup(auth, provider)
+      .then((result) => {
+        if (result.user) {
+          Swal.fire({
+            position: "center",
+            icon: "success",
+            title: "Logged in Successfully",
+            showConfirmButton: false,
+            timer: 1500,
+          });
 
-//           navigate("/");
-//         }
-//       })
-//       .catch((error) => {
-//         console.log(error);
-//         Swal.fire({
-//           icon: "error",
-//           title: "Oops...",
-//           text: "Something went wrong!",
-//           footer: '<a href="#">Why do I have this issue?</a>',
-//         });
-//       });
-//   };
+          navigate("/");
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: "Something went wrong!",
+          footer: '<a href="#">Why do I have this issue?</a>',
+        });
+      });
+  };
 
   return (
 
@@ -99,8 +105,8 @@ const Login = () => {
               required
               placeholder="Password"
               minLength="6"
-              pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}"
-              title="Must be more than 6 characters, including  lowercase letter, uppercase letter"
+              pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}.(?=.*[!@#$%^&*])"
+              title="Must be more than 6 characters, including  lowercase letter, uppercase letter and special character"
             />
           </label>
           <p className="validator-hint hidden">
@@ -108,6 +114,7 @@ const Login = () => {
             <br />
             At least one lowercase letter <br />
             At least one uppercase letter
+            At least one special character
           </p>
           <p>
             <a href="#">Forget Password?</a>
@@ -130,7 +137,7 @@ const Login = () => {
 
       <div className="flex gap-3 mt-2 justify-center items-center">
         <button
-        //   onClick={handleGoogle}
+          onClick={handleGoogle}
           className="btn bg-white w-full text-black border-[#e5e5e5]"
         >
           <svg
