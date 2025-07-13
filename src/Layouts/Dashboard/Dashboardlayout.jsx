@@ -1,6 +1,6 @@
 import React, { use } from 'react';
 import { Authcontext } from '../../Context/Authcontext';
-import { Outlet } from 'react-router';
+import { Link, Outlet } from 'react-router';
 
 const Dashboardlayout = () => {
     const { role } = use(Authcontext);

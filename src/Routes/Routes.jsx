@@ -4,13 +4,14 @@ import Errorelement from "../Components/Errorelement/Errorelement";
 import Home from "../Components/Home/Home";
 import "../index.css";
 import Allproperties from "../Components/Allproperties/Allproperties";
-import Login from "../Components/Login/login";
+
 import Regester from "../Components/Regester/Regester";
 import Privateroutes from "./Privateroutes";
 import User from "../Components/Pages/Dashboard/User";
 import Agent from "../Components/Pages/Dashboard/Agent";
 import Admin from "../Components/Pages/Dashboard/Admin";
 import Dashboardlayout from "../Layouts/Dashboard/Dashboardlayout";
+import Login from "../Components/Login/Login";
 
 export const router = createBrowserRouter([
   {

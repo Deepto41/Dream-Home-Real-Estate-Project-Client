@@ -4,7 +4,7 @@ import { Authcontext } from "../../Context/Authcontext";
 import Swal from "sweetalert2";
 import { CiLight } from "react-icons/ci";
 import { MdDarkMode } from "react-icons/md";
-
+import './Navbar.css'
 const Navbar = () => {
   const { user, logOut } = use(Authcontext);
   const navigate = useNavigate();
@@ -41,6 +41,9 @@ const Navbar = () => {
       </li>
       <li className="font-medium text-md  mr-2">
         <NavLink to="/allproperties"> All properties</NavLink>
+      </li>
+      <li className="font-medium text-md  mr-2">
+        <NavLink to="/dashboard"> Dashboard</NavLink>
       </li>
     </>
   );
@@ -123,12 +126,7 @@ const Navbar = () => {
             </button>
           ) : (
             <div className="flex gap-2">
-              <Link
-                to="/regester"
-                className="btn text-white rounded-xl px-4 py-1 bg-[#F9B233]"
-              >
-                Regester
-              </Link>
+             
 
               <Link
                 to="/login"

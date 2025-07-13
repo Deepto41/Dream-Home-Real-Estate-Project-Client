@@ -105,7 +105,7 @@ const Login = () => {
               required
               placeholder="Password"
               minLength="6"
-              pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}.(?=.*[!@#$%^&*])"
+              pattern="^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*]).{6,}$"
               title="Must be more than 6 characters, including  lowercase letter, uppercase letter and special character"
             />
           </label>

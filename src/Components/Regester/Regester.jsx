@@ -140,7 +140,7 @@ const Regester = () => {
                 required
                 placeholder="Password"
                 minLength="6"
-                pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}.(?=.*[!@#$%^&*])"
+                pattern="^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*]).{6,}$"
                 title="Must be more than 6 characters, including  lowercase letter, uppercase letter and special character"
               />
               <button
@@ -157,6 +157,7 @@ const Regester = () => {
             <br />
             At least one lowercase letter <br />
             At least one uppercase letter
+            At least one special character
           </p>
 
           <button className="btn btn-neutral mt-4 mb-1 bg-[#00B3F3]  border-none ">
