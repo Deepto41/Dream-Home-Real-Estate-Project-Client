@@ -1,17 +1,15 @@
-import React, { use } from 'react';
-import { Authcontext } from '../../Context/Authcontext';
-import { Link, useLocation, useNavigate } from 'react-router';
-import Swal from 'sweetalert2';
-import app from '../Firebase/Firebase.config';
-import './login.css'
+import React, { use} from "react";
+import { Authcontext } from "../../Context/Authcontext";
+import { Link, useLocation, useNavigate } from "react-router";
+import Swal from "sweetalert2";
+import app from "../Firebase/Firebase.config";
+import "./login.css";
 import { getAuth, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 
-
-
 const Login = () => {
-  const {logIn} = use(Authcontext);
+  const { logIn } = use(Authcontext);
   const navigate = useNavigate();
-    const location = useLocation(); 
+  const location = useLocation();
   const from = location.state?.from?.pathname || "/";
 
   const handelLogin = (e) => {
@@ -20,11 +18,31 @@ const Login = () => {
     const email = e.target.email.value;
     const password = e.target.password.value;
     console.log(email, password);
+ 
 
     logIn(email, password)
       .then((result) => {
         console.log(result);
         if (result.user) {
+             const user = {
+            name: result.user.displayName || "Anonymous",
+            email: result.user.email,
+            role: "user",
+          };
+          fetch("http://localhost:3000/users", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(user),
+          })
+            .then((res) => res.json())
+            .then((data) => {
+              console.log("User saved to db", data);
+            })
+            .catch((error) => {
+              console.error("error in db", error);
+            });
           Swal.fire({
             position: "center",
             icon: "success",
@@ -33,7 +51,7 @@ const Login = () => {
             timer: 1500,
           });
           e.target.reset();
-           navigate(from, { replace: true });
+          navigate(from, { replace: true });
         }
       })
       .catch((error) => {
@@ -55,6 +73,26 @@ const Login = () => {
     signInWithPopup(auth, provider)
       .then((result) => {
         if (result.user) {
+          const { displayName, email } = result.user;
+          const user = {
+            name: displayName,
+            email,
+            role: "user",
+          };
+          fetch("http://localhost:3000/users", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(user),
+          })
+            .then((res) => res.json())
+            .then((data) => {
+              console.log("User saved to db", data);
+            })
+            .catch((error) => {
+              console.error("error in db", error);
+            });
           Swal.fire({
             position: "center",
             icon: "success",
@@ -78,12 +116,9 @@ const Login = () => {
   };
 
   return (
-
-    
     <div className="mx-auto max-w-sm mt-8 mb-6 ">
-     
-                <title>Login || Dream_Home</title>
-            
+      <title>Login || Dream_Home</title>
+
       <form onSubmit={handelLogin}>
         {/* Email field */}
         <div className="fieldset bg-base-300 text-black border-base-300 rounded-box w-sm border p-6">
@@ -113,8 +148,7 @@ const Login = () => {
             Must be more than 6 characters, including
             <br />
             At least one lowercase letter <br />
-            At least one uppercase letter
-            At least one special character
+            At least one uppercase letter At least one special character
           </p>
           <p>
             <a href="#">Forget Password?</a>
@@ -173,6 +207,5 @@ const Login = () => {
     </div>
   );
 };
-
 
 export default Login;

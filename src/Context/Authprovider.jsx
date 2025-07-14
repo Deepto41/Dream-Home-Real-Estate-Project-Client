@@ -42,7 +42,7 @@ useEffect(()=>{
           email: currentUser.email,
         });
           axios
-          .get(`https://your-backend-url.com/users/${currentUser.email}`)
+          .get(`http://localhost:3000/users/${currentUser.email}`)
           .then((res) => {
             setRole(res.data.role); // assuming response = { role: 'admin' }
           })
