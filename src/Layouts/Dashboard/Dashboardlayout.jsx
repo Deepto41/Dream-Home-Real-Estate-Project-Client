@@ -24,7 +24,7 @@ const Dashboardlayout = () => {
             <>
               <li><Link to="/dashboard/agent">Agent Profile</Link></li>
               <li><Link to="/dashboard/add-property">Add Property</Link></li>
-              <li><Link to="/dashboard/my-properties">My Properties</Link></li>
+              <li><Link to="/dashboard/my-properties">My added properties</Link></li>
               <li><Link to="/dashboard/sold-properties">Sold Properties</Link></li>
               <li><Link to="/dashboard/offers">Requested Properties</Link></li>
             </>
@@ -41,8 +41,8 @@ const Dashboardlayout = () => {
         </ul>
       </aside>
 
-      {/* Main Content */}
       <main className="flex-1 p-6 bg-base-100">
+        <h2 className='font-bold text-2xl text-center text-black mb-4'>Dashboard</h2>
         <Outlet />
       </main>
     </div>

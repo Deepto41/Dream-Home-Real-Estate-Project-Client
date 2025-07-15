@@ -52,7 +52,7 @@ const Manageuser = () => {
 
   return (
     <div className="p-6">
-      <h2 className="text-2xl mb-4">Manage Users</h2>
+      <h2 className="text-2xl mb-4 text-center">Manage Users</h2>
       <table className="table w-full">
         <thead className="bg-gray-200">
           <tr>
