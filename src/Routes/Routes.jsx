@@ -16,12 +16,13 @@ import Wishlist from "../Components/Pages/Dashboard/wishlist";
 import Boughtproperties from "../Components/Pages/Dashboard/Boughtproperties";
 import Review from "../Components/Pages/Dashboard/Review";
 import Addproperty from "../Components/Pages/Dashboard/Addproperty";
-import Myproperties from "../Components/Pages/Dashboard/Myproperties";
+import Myproperties from "../Components/Pages/Dashboard/Myaddedproperties";
 import Soldproperties from "../Components/Pages/Dashboard/Soldproperties";
 import Offers from "../Components/Pages/Dashboard/Offers";
 import Manageproperties from "../Components/Pages/Dashboard/Manageproperties";
 import Manageuser from "../Components/Pages/Dashboard/Manageuser";
 import Managereview from "../Components/Pages/Dashboard/Managereview";
+import Myaddedproperties from "../Components/Pages/Dashboard/Myaddedproperties";
 
 export const router = createBrowserRouter([
   {
@@ -100,7 +101,7 @@ export const router = createBrowserRouter([
         path: "add-property",
         element: (
           <Privateroutes allowedRoles={["agent"]}>
-          <Addproperty></Addproperty>
+       <Addproperty></Addproperty>
           </Privateroutes>
         ),
       },
