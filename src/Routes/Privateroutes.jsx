@@ -6,17 +6,16 @@ const Privateroutes = ({children,allowedRoles}) => {
   const{user,loading, role }=use(Authcontext);
    const location = useLocation();
 
-    if (loading) {
- 
+    if (loading || !role) {
     return (
       <div className="flex justify-center items-center min-h-screen">
-       <span className="loading loading-spinner loading-xl"></span>
+        <span className="loading loading-spinner loading-xl"></span>
       </div>
     );
   }
 
   
-      if (!user || !allowedRoles.includes(role)) {
+        if (!user || !allowedRoles.includes(role)) {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
     return children;

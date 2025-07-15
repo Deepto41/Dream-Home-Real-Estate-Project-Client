@@ -13,7 +13,7 @@ const Dashboardlayout = () => {
         <ul className="space-y-2">
           {role === "user" && (
             <>
-              <li><Link to="/dashboard/profile">My Profile</Link></li>
+              <li><Link to="/dashboard/User">My Profile</Link></li>
               <li><Link to="/dashboard/wishlist">Wishlist</Link></li>
               <li><Link to="/dashboard/bought">Property Bought</Link></li>
               <li><Link to="/dashboard/reviews">My Reviews</Link></li>

@@ -1,88 +1,92 @@
-import React, { useEffect, useState } from 'react';
-import app from '../Components/Firebase/Firebase.config';
-import { Authcontext } from './Authcontext';
+import React, { useEffect, useState } from "react";
+import app from "../Components/Firebase/Firebase.config";
+import { Authcontext } from "./Authcontext";
 
-import { createUserWithEmailAndPassword, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut,  } from "firebase/auth";
-import axios from 'axios';
+import {
+  createUserWithEmailAndPassword,
+  getAuth,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+} from "firebase/auth";
+import axios from "axios";
 
 const Authprovider = ({ children }) => {
-const auth = getAuth(app);
- const provide =new GoogleAuthProvider();
-const [user,setUser]=useState(null);
-const [loading, setLoading] = useState(true);
+  const auth = getAuth(app);
+  const provide = new GoogleAuthProvider();
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [role, setRole] = useState(null);
 
+  const createNewUser = (email, password) => {
+    setLoading(true);
+    return createUserWithEmailAndPassword(auth, email, password);
+  };
 
+  const logIn = (email, password) => {
+    setLoading(true);
+    return signInWithEmailAndPassword(auth, email, password);
+  };
 
-const createNewUser=(email,password)=>{
- return createUserWithEmailAndPassword(auth,email,password)
-}
+  const logOut = () => {
+    setLoading(true);
+    return signOut(auth);
+  };
 
-const logIn=(email,password)=>{
-    return signInWithEmailAndPassword(auth , email ,password)
-}
+  const googleLogin = () => {
+    setLoading(true);
+    return signInWithPopup(auth, provide);
+  };
 
-const logOut=()=>{
-return signOut(auth)
-}
+  useEffect(() => {
+    const unSubscribe = onAuthStateChanged(auth, (currentUser) => {
+      console.log("current user", currentUser);
+      setLoading(false);
 
-const googleLogin=()=>{
-  return signInWithPopup(auth,provide)
-
-}
-
-useEffect(()=>{
-    const unSubscribe=onAuthStateChanged(auth,currentUser  =>{
-    console.log('current user', currentUser);
-     setLoading(false);
-  
-    if (currentUser) {
-        setUser(currentUser,{
+      if (currentUser) {
+        setUser(currentUser, {
           name: currentUser.displayName,
           email: currentUser.email,
         });
-          axios
-          .get(`http://localhost:3000/users/${currentUser.email}`)
+        axios
+          .get(`http://localhost:3000/users/role/${currentUser.email}`) // 👈 updated API path
           .then((res) => {
-            setRole(res.data.role); // assuming response = { role: 'admin' }
+            setRole(res.data.role); // res = { role: "admin" }
           })
           .catch((err) => {
-            console.log('Error fetching role:', err);
-            setRole(null); // fallback in case of error
+            console.error("Error fetching role:", err);
+            setRole(null);
           })
           .finally(() => {
-            setLoading(false); // loading ends after role check
+            setLoading(false);
           });
       } else {
         setUser(null);
         setRole(null);
         setLoading(false);
       }
-    })
-    
-    return ()=>{
-      unSubscribe()
-    }
-  },[]);
+    });
 
-
+    return () => {
+      unSubscribe();
+    };
+  }, []);
 
   const authData = {
-   createNewUser,
-   logIn,
-   logOut,
-   user,
-   googleLogin,
-   setUser,
-   loading,
-   role,
-   setRole,
-
-
+    createNewUser,
+    logIn,
+    logOut,
+    user,
+    googleLogin,
+    setUser,
+    loading,
+    role,
+    setRole,
   };
-  
+
   return <Authcontext value={authData}>{children}</Authcontext>;
 };
-
 
 export default Authprovider;
