@@ -23,6 +23,7 @@ import Manageproperties from "../Components/Pages/Dashboard/Manageproperties";
 import Manageuser from "../Components/Pages/Dashboard/Manageuser";
 import Managereview from "../Components/Pages/Dashboard/Managereview";
 import Myaddedproperties from "../Components/Pages/Dashboard/Myaddedproperties";
+import Propertydetails from "../Components/Pages/Propertydetails/Propertydetails";
 
 export const router = createBrowserRouter([
   {
@@ -47,6 +48,13 @@ export const router = createBrowserRouter([
         path: "regester",
         Component: Regester,
       },
+      {
+       path:'/property/:_id',
+       element:<Privateroutes allowedRoles={["user", "agent", "admin"]}>
+        <Propertydetails></Propertydetails>
+       </Privateroutes>
+      },
+
     ],
   },
   {
