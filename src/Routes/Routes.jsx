@@ -60,7 +60,7 @@ export const router = createBrowserRouter([
         path: "profile",
         element: (
           <Privateroutes allowedRoles={["user"]}>
-            <User></User>
+         <User></User>
           </Privateroutes>
         ),
       },
