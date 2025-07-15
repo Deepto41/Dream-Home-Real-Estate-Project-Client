@@ -8,7 +8,7 @@ const Dashboardlayout = () => {
   return (
     <div className="flex min-h-screen bg-red-500 text-black">
       {/* Sidebar */}
-      <aside className="w-64 bg-green-200 p-4">
+      <aside className="w-64 bg-[#00B3F3] p-4">
         <h2 className="text-xl font-bold mb-4">Dashboard</h2>
         <ul className="space-y-2">
           {role === "user" && (
