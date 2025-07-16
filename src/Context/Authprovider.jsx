@@ -84,6 +84,7 @@ const Authprovider = ({ children }) => {
     loading,
     role,
     setRole,
+    setLoading
   };
 
   return <Authcontext value={authData}>{children}</Authcontext>;

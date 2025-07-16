@@ -3,8 +3,6 @@ import RootLayout from "../Layouts/RootLayout/RootLayout";
 import Errorelement from "../Components/Errorelement/Errorelement";
 import Home from "../Components/Home/Home";
 import "../index.css";
-import Allproperties from "../Components/Allproperties/Allproperties";
-
 import Regester from "../Components/Regester/Regester";
 import Privateroutes from "./Privateroutes";
 import User from "../Components/Pages/Dashboard/User";
@@ -24,6 +22,7 @@ import Manageuser from "../Components/Pages/Dashboard/Manageuser";
 import Managereview from "../Components/Pages/Dashboard/Managereview";
 import Myaddedproperties from "../Components/Pages/Dashboard/Myaddedproperties";
 import Propertydetails from "../Components/Pages/Propertydetails/Propertydetails";
+import Allproperties from "../Components/Allproperties/Allproperties";
 
 export const router = createBrowserRouter([
   {
@@ -37,7 +36,9 @@ export const router = createBrowserRouter([
       },
       {
         path: "allproperties",
-        Component: Allproperties,
+        element:<Privateroutes allowedRoles={["user", "agent", "admin"]}> 
+          <Allproperties></Allproperties>
+        </Privateroutes> 
       },
 
       {
