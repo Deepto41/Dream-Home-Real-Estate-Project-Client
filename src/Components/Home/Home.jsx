@@ -3,6 +3,7 @@ import Slider from '../slider/Slider';
 import Advertisement from './Advertisement';
 import Latestuserreview from './Latestuserreview';
 import FAQ from './FAQ';
+import Recentlysoldproperties from './Recentlysoldproperties';
 
 const Home = () => {
     return (
@@ -12,6 +13,7 @@ const Home = () => {
             <Advertisement></Advertisement>
             <Latestuserreview></Latestuserreview>
             <FAQ></FAQ>
+            <Recentlysoldproperties></Recentlysoldproperties>
         </div>
     );
 };

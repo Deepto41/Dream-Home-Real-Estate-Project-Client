@@ -33,7 +33,8 @@ const FAQ = () => {
            What does it mean when an agent is marked as ‘fraud
           </div>
           <div className="collapse-content text-sm  bg-green-300 text-black">
-           It means the agent has violated our policies and their listings are hidden.
+            Go to "My Account" settings and select "Edit Profile" to make
+            changes.
           </div>
         </div>
       </div>
