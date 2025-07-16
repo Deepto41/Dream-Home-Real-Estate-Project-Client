@@ -51,13 +51,13 @@ export const router = createBrowserRouter([
         Component: Regester,
       },
       {
-       path:'/property/:_id',
+       path:'/property/:_id ',
        element:<Privateroutes allowedRoles={["user", "agent", "admin"]}>
         <Propertydetails></Propertydetails>
        </Privateroutes>
       },
        {
-        path: "/makeoffer/:id",
+        path: "/makeoffer/:_id",
         element: (
           <Privateroutes allowedRoles={["user"]}>
             <Makeoffer></Makeoffer>

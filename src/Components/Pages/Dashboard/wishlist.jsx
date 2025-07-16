@@ -1,17 +1,23 @@
-import React, { use } from 'react';
-import { Authcontext } from '../../../Context/Authcontext';
-import { useNavigate } from 'react-router';
-import { useQuery } from '@tanstack/react-query';
-import axios from 'axios';
+import React, { use } from "react";
+import { useNavigate } from "react-router";
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
+import { Authcontext } from "../../../Context/Authcontext";
 
 const wishlist = () => {
-    const { user } = use(Authcontext); 
+  const { user } = use(Authcontext);
   const navigate = useNavigate();
 
-  const { data: wishlist = [], isLoading, refetch } = useQuery({
+  const {
+    data: wishlist = [],
+    isLoading,
+    refetch,
+  } = useQuery({
     queryKey: ["wishlist", user?.email],
     queryFn: async () => {
-      const res = await axios.get(`http://localhost:3000/wishlist/${user.email}`);
+      const res = await axios.get(
+        `http://localhost:3000/wishlist/${user.email}`
+      );
       return res.data;
     },
     enabled: !!user?.email,
@@ -31,7 +37,10 @@ const wishlist = () => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
       {wishlist.map((property) => (
-        <div key={property._id} className="border rounded-xl shadow p-4 space-y-3">
+        <div
+          key={property._id}
+          className="border rounded-xl shadow p-4 space-y-3"
+        >
           <img
             src={property.image}
             alt={property.title}
@@ -41,7 +50,8 @@ const wishlist = () => {
           <p className="text-sm text-gray-600">📍 {property.location}</p>
           <p className="text-sm">💰 {property.priceRange}</p>
           <p className="text-sm">
-            Status: <span className="font-medium capitalize">{property.status}</span>
+            Status:{" "}
+            <span className="font-medium capitalize">{property.status}</span>
           </p>
           <div className="flex items-center gap-3 mt-2">
             {property.agentImage && (
@@ -56,7 +66,11 @@ const wishlist = () => {
           <div className="flex gap-4 mt-4">
             <button
               className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
-              onClick={() => navigate(`/makeoffer/${property.propertyId}`)}
+              onClick={() =>
+                navigate(`/makeoffer/${property._id}`, {
+                  state: { priceRange: property.priceRange },
+                })
+              }
             >
               Make an Offer
             </button>
