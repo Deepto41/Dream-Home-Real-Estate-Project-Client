@@ -12,21 +12,21 @@ const [soldProperties, setSoldProperties] = useState([]);
         priceRange: "220,000 - 240,000",
         location: "kHULNA",
         agentName: "Raju Ahmed",
-        image: "https://i.ibb.co/dJbYYscM/waist-up-portrait-handsome-serious-unshaven-male-keeps-hands-together-dressed-dark-blue-shirt-has-ta.jpg",
+        image: "https://i.ibb.co/RGW3M7hG/urban-traffic-with-cityscape.jpg",
       },
       {
         title: "Modern Downtown ",
         priceRange: "310,000 - 330,000",
         location: "Rajshahi",
         agentName: "Hasibul Islam",
-        image: "https://i.ibb.co/3yz6MV4z/young-bearded-man-with-striped-shirt.jpg",
+        image: "https://i.ibb.co/wh24dtQz/3d-electric-car-building.jpg",
       },
       {
         title: "Luxury Villa by the Lake",
         priceRange: "750,000 - 800,000",
         location: "Barisal",
         agentName: "Akash Adhikary",
-        image: "https://i.ibb.co/h1cL0b33/agentl.jpg",
+        image: "https://i.ibb.co/gMGFHdyb/slider-4.jpg",
       },
     ];
 

@@ -23,6 +23,7 @@ import Managereview from "../Components/Pages/Dashboard/Managereview";
 import Myaddedproperties from "../Components/Pages/Dashboard/Myaddedproperties";
 import Propertydetails from "../Components/Pages/Propertydetails/Propertydetails";
 import Allproperties from "../Components/Allproperties/Allproperties";
+import Makeoffer from "../Components/Pages/Dashboard/Makeoffer";
 
 export const router = createBrowserRouter([
   {
@@ -55,6 +56,14 @@ export const router = createBrowserRouter([
         <Propertydetails></Propertydetails>
        </Privateroutes>
       },
+       {
+        path: "/makeoffer/:id",
+        element: (
+          <Privateroutes allowedRoles={["user"]}>
+            <Makeoffer></Makeoffer>
+          </Privateroutes>
+        ),
+      },
 
     ],
   },
@@ -82,6 +91,7 @@ export const router = createBrowserRouter([
           </Privateroutes>
         ),
       },
+     
       {
         path: "bought",
         element: (

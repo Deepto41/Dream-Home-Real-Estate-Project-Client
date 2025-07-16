@@ -84,6 +84,7 @@ const Propertydetails = () => {
               {new Date(r.createdAt).toLocaleString()})
             </p>
             <p>{r.comment}</p>
+            <p>{r.title}</p>
           </div>
         ))}
         <button
