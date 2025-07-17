@@ -41,9 +41,10 @@ const Dashboardlayout = () => {
         </ul>
       </aside>
 
-      <main className="flex-1 p-6 bg-base-100">
+      <main className="flex-1 p-6 bg-base-100 w-11/12 mx-auto">
         <h2 className='font-bold text-2xl text-center text-black mb-4'>Dashboard</h2>
         <Outlet />
+        <Link to='/'><button className='btn btn-primary text-center w-full mt-5 mb-6'>Back To Home</button></Link>
       </main>
     </div>
   );
