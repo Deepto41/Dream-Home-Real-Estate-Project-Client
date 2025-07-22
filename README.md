@@ -1,12 +1,13 @@
-# React + Vite
+=> website name : Dream Home
+=> Admin username : Akash Das
+=> Admin email: akash@gmail.com
+=> Password : "ABCD1234abcd@"
+=> Live site link : https://meek-pastelito-40e9d8.netlify.app/
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+=> Real estate Platform (an online platform where people can add and buy real estate properties)
+=> Here people can see properties by creation an account
+=> They also can make wishlisting , give review and price offfer of a property
+=> Agent of the website make post of real estate property and admin can also verify of the post.
+=> After verifying the post it can approve and show in the site
+=> If the agent is fruad , the admin remove the agent for better user experience
+=> people can search the peoperty based on location

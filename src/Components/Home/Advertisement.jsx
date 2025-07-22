@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router";
 
 const Advertisement = () => {
-     const [ads, setAds] = useState([]);
+  const [ads, setAds] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:3000/properties/verified")
+    fetch("https://dream-home-server-eight.vercel.app/properties/verified")
       .then((res) => res.json())
       .then((data) => setAds(data))
       .catch((error) => console.error("Error fetching ads:", error));
@@ -13,7 +13,9 @@ const Advertisement = () => {
 
   return (
     <div className="py-10 px-4 bg-gray-200 mt-6">
-      <h2 className="text-3xl font-bold mb-6 text-center text-black">Advertisement</h2>
+      <h2 className="text-3xl font-bold mb-6 text-center text-black">
+        Advertisement
+      </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {ads.map((property) => (
           <div
@@ -26,8 +28,12 @@ const Advertisement = () => {
               className="w-full h-48 object-cover"
             />
             <div className="p-4 space-y-2">
-              <h3 className="text-lg font-bold  text-black">Location: {property.location}</h3>
-              <p className="text-gray-600">Price Range: {property.priceRange}</p>
+              <h3 className="text-lg font-bold  text-black">
+                Location: {property.location}
+              </h3>
+              <p className="text-gray-600">
+                Price Range: {property.priceRange}
+              </p>
               <p
                 className={`${
                   property.status === "verified"

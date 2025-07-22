@@ -37,9 +37,11 @@ export const router = createBrowserRouter([
       },
       {
         path: "allproperties",
-        element:<Privateroutes allowedRoles={["user", "agent", "admin"]}> 
-          <Allproperties></Allproperties>
-        </Privateroutes> 
+        element: (
+          <Privateroutes allowedRoles={["user", "agent", "admin"]}>
+            <Allproperties></Allproperties>
+          </Privateroutes>
+        ),
       },
 
       {
@@ -51,12 +53,14 @@ export const router = createBrowserRouter([
         Component: Regester,
       },
       {
-       path:'/property/:_id ',
-       element:<Privateroutes allowedRoles={["user", "agent", "admin"]}>
-        <Propertydetails></Propertydetails>
-       </Privateroutes>
+        path: "/property/:_id",
+        element: (
+          <Privateroutes allowedRoles={["user", "agent", "admin"]}>
+            <Propertydetails />
+          </Privateroutes>
+        ),
       },
-       {
+      {
         path: "/makeoffer/:_id",
         element: (
           <Privateroutes allowedRoles={["user"]}>
@@ -64,7 +68,6 @@ export const router = createBrowserRouter([
           </Privateroutes>
         ),
       },
-
     ],
   },
   {
@@ -79,7 +82,7 @@ export const router = createBrowserRouter([
         path: "profile",
         element: (
           <Privateroutes allowedRoles={["user"]}>
-         <User></User>
+            <User></User>
           </Privateroutes>
         ),
       },
@@ -91,7 +94,7 @@ export const router = createBrowserRouter([
           </Privateroutes>
         ),
       },
-     
+
       {
         path: "bought",
         element: (
@@ -104,7 +107,7 @@ export const router = createBrowserRouter([
         path: "reviews",
         element: (
           <Privateroutes allowedRoles={["user"]}>
-           <Review></Review>
+            <Review></Review>
           </Privateroutes>
         ),
       },
@@ -116,23 +119,23 @@ export const router = createBrowserRouter([
           </Privateroutes>
         ),
       },
-       {
+      {
         path: "add-property",
         element: (
           <Privateroutes allowedRoles={["agent"]}>
-       <Addproperty></Addproperty>
+            <Addproperty></Addproperty>
           </Privateroutes>
         ),
       },
-       {
+      {
         path: "my-properties",
         element: (
           <Privateroutes allowedRoles={["agent"]}>
-          <Myproperties></Myproperties>
+            <Myproperties></Myproperties>
           </Privateroutes>
         ),
       },
-       {
+      {
         path: "sold-properties",
         element: (
           <Privateroutes allowedRoles={["agent"]}>
@@ -156,7 +159,7 @@ export const router = createBrowserRouter([
           </Privateroutes>
         ),
       },
-        {
+      {
         path: "manage-properties",
         element: (
           <Privateroutes allowedRoles={["admin"]}>
@@ -164,11 +167,11 @@ export const router = createBrowserRouter([
           </Privateroutes>
         ),
       },
-       {
+      {
         path: "manage-users",
         element: (
           <Privateroutes allowedRoles={["admin"]}>
-           <Manageuser></Manageuser>
+            <Manageuser></Manageuser>
           </Privateroutes>
         ),
       },

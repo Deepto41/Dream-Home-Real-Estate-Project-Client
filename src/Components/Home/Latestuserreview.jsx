@@ -8,7 +8,7 @@ const Latestuserreview = () => {
   useEffect(() => {
     const fetchReviews = async () => {
       try {
-        const res = await fetch("http://localhost:3000/reviews/latest");
+        const res = await fetch("https://dream-home-server-eight.vercel.app/reviews/latest");
         const data = await res.json();
         setReviews(data);
       } catch (error) {

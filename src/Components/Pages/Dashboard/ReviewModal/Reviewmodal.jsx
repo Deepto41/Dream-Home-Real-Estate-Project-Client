@@ -7,7 +7,7 @@ const AddReviewModal = ({ propertyId, user, onClose }) => {
 
   const handleSubmit = async () => {
     try {
-      await axios.post(`http://localhost:3000/reviews`, {
+      await axios.post(`https://dream-home-server-eight.vercel.app/reviews`, {
         propertyId,
         userName: user.displayName,
         userEmail: user.email,

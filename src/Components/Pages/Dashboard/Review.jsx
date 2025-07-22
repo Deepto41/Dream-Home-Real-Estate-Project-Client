@@ -9,7 +9,7 @@ const Review = () => {
   useEffect(() => {
     if (user?.email) {
       axios
-        .get(`http://localhost:3000/my-reviews?email=${user.email}`) 
+        .get(`https://dream-home-server-eight.vercel.app/my-reviews?email=${user.email}`) 
         .then(res => {
           const data = res.data;
           if (Array.isArray(data)) {
@@ -31,7 +31,7 @@ const Review = () => {
     if (!confirm) return;
 
     try {
-      await axios.delete(`http://localhost:3000/reviews/${id}`); 
+      await axios.delete(`https://dream-home-server-eight.vercel.app/reviews/${id}`); 
       setReviews(prev => prev.filter(review => review._id !== id));
     } catch (err) {
       console.error('Error deleting review:', err);

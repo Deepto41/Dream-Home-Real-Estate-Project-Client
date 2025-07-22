@@ -19,7 +19,7 @@ const Addproperty = () => {
     formData.append("agentEmail", user.email);
 
     try {
-         await axios.post("http://localhost:3000/properties", formData, {
+         await axios.post("https://dream-home-server-eight.vercel.app/properties", formData, {
         headers: { "Content-Type": "multipart/form-data" }
       });
 

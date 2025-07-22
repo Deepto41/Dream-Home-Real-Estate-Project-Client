@@ -51,9 +51,9 @@ const Authprovider = ({ children }) => {
           email: currentUser.email,
         });
         axios
-          .get(`http://localhost:3000/users/role/${currentUser.email}`) // 👈 updated API path
+          .get(`https://dream-home-server-eight.vercel.app/users/role/${currentUser.email}`)
           .then((res) => {
-            setRole(res.data.role); // res = { role: "admin" }
+            setRole(res.data.role);
           })
           .catch((err) => {
             console.error("Error fetching role:", err);
@@ -84,7 +84,7 @@ const Authprovider = ({ children }) => {
     loading,
     role,
     setRole,
-    setLoading
+    setLoading,
   };
 
   return <Authcontext value={authData}>{children}</Authcontext>;

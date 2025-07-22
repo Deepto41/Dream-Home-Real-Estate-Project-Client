@@ -7,14 +7,14 @@ const Manageproperties = () => {
     const { data: properties = [], refetch } = useQuery({
     queryKey: ["allProperties"],
     queryFn: async () => {
-      const res = await axios.get("http://localhost:3000/properties");
+      const res = await axios.get("https://dream-home-server-eight.vercel.app/properties");
       return res.data;
     },
   });
 
   const handleVerify = async (id) => {
     try {
-      await axios.patch(`http://localhost:3000/properties/${id}/verify`);
+      await axios.patch(`https://dream-home-server-eight.vercel.app/properties/${id}/verify`);
       Swal.fire("Verified!", "Property marked as verified", "success");
       refetch();
     } catch (error) {
@@ -24,7 +24,7 @@ const Manageproperties = () => {
 
   const handleReject = async (id) => {
     try {
-      await axios.patch(`http://localhost:3000/properties/${id}/reject`);
+      await axios.patch(`https://dream-home-server-eight.vercel.app/properties/${id}/reject`);
       Swal.fire("Rejected!", "Property has been rejected", "info");
       refetch();
     } catch (error) {

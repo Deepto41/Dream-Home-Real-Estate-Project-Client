@@ -15,7 +15,7 @@ const Allproperties = () => {
   useEffect(() => {
     const fetchProperties = async () => {
       try {
-        const response = await fetch("http://localhost:3000/properties/verified");
+        const response = await fetch("https://dream-home-server-eight.vercel.app/properties/verified");
         if (!response.ok) {
           throw new Error(`Failed to fetch properties: ${response.status}`);
         }

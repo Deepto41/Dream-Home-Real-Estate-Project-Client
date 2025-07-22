@@ -29,7 +29,7 @@ const Login = () => {
             email: result.user.email,
             role: "user",
           };
-          fetch("http://localhost:3000/users", {
+          fetch("https://dream-home-server-eight.vercel.app/users", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -79,7 +79,7 @@ const Login = () => {
             email,
             role: "user",
           };
-          fetch("http://localhost:3000/users", {
+          fetch("https://dream-home-server-eight.vercel.app/users", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",

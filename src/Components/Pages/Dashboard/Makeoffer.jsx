@@ -19,7 +19,7 @@ const Makeoffer = () => {
   const { data: property, isLoading } = useQuery({
     queryKey: ['property', _id ],
     queryFn: async () => {
-      const res = await axios.get(`http://localhost:3000/properties/${_id }`);
+      const res = await axios.get(`https://dream-home-server-eight.vercel.app/properties/${_id }`);
       return res.data;
     },
     enabled: !!_id ,
@@ -54,7 +54,7 @@ const Makeoffer = () => {
 };
 
     try {
-      await axios.post('http://localhost:3000/offers', offerData);
+      await axios.post('https://dream-home-server-eight.vercel.app/offers', offerData);
        Swal.fire({
       icon: 'success',
       title: 'Offer Submitted!',
