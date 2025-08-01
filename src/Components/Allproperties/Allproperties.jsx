@@ -5,7 +5,7 @@ import { Authcontext } from "../../Context/Authcontext";
 
 const Allproperties = () => {
   const [properties, setProperties] = useState([]);
- const{loading,setLoading}=use(Authcontext);
+ const{loading,setLoading}=use(Authcontext)
   const [error, setError] = useState(null);
    const [searchTerm, setSearchTerm] = useState("");
      const [sortOrder, setSortOrder] = useState("asc"); 
@@ -14,6 +14,8 @@ const Allproperties = () => {
 
   useEffect(() => {
     const fetchProperties = async () => {
+
+setLoading(true)
       try {
         const response = await fetch("https://dream-home-server-eight.vercel.app/properties/verified");
         if (!response.ok) {
