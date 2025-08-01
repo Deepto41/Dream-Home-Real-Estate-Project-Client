@@ -15,7 +15,7 @@ const Allproperties = () => {
   useEffect(() => {
     const fetchProperties = async () => {
 
-setLoading(true)
+
       try {
         const response = await fetch("https://dream-home-server-eight.vercel.app/properties/verified");
         if (!response.ok) {
