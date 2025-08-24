@@ -51,10 +51,10 @@ const Allproperties = () => {
 
   if (loading) return <p>Loading properties...</p>;
   if (error) return <p className="text-red-600">Error: {error}</p>;
-  if (properties.length === 0) return <p>No verified properties found.</p>;
+  if (properties.length === 0) return <span className=" mx-auto text-center text-4xl font-bold loading loading-bars loading-xl"></span>;
 
   return (
-    <div className="max-w-7xl mx-auto p-4">
+    <div className=" mx-auto p-4">
       <h2 className="text-3xl font-bold mb-6 text-center text-gradient-to-r from-[#00B3F3] to-[#F9B233]">
        <span className="text-[#00B3F3]">All</span> <span className="text-[#F9B233]">Properties</span>
       </h2>

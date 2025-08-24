@@ -37,7 +37,7 @@ const Recentlysoldproperties = () => {
 
   return (
     <div className="py-10 ">
-      <div className="max-w-6xl mx-auto px-4 pb-4 ">
+      <div className=" mx-auto px-4 pb-4 ">
         <h2 className="text-3xl font-bold mb-6 text-centertext-gradient-to-r from-[#00B3F3] to-[#F9B233] flex justify-center items-center gap-2">
          Recently<span className="text-[#00B3F3]">Sold</span> <span className="text-[#F9B233]">Properties</span>
         </h2>
