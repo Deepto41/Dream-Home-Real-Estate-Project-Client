@@ -13,8 +13,9 @@ const Regester = () => {
   const navigate = useNavigate();
   const provider = new GoogleAuthProvider();
   const auth = getAuth(app);
+
     const location = useLocation(); 
-  const from = location.state?.from?.pathname || "/"; 
+    const from = location.state?.from?.pathname || "/"; 
 
   const handleCreateuser = (e) => {
     e.preventDefault();
@@ -103,7 +104,7 @@ const Regester = () => {
     <div className="mx-auto max-w-sm mt-8 mb-8">
           <title>Regester || Dream_Home</title>
       <form onSubmit={handleCreateuser}>
-        <div className="fieldset bg-base-300 text-black border-base-300 rounded-box w-sm border p-6">
+        <div className="fieldset bg-base-300  border-base-300 rounded-box w-sm border p-6">
           <h2 className="text-3xl font-bold text-center">Regester Now!</h2>
 
           <label className="label">Name</label>

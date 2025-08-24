@@ -1,23 +1,25 @@
-
 import React, { use, useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { Authcontext } from "../../Context/Authcontext";
+import { MdLocationOn } from "react-icons/md";
+import { AiOutlineDollarCircle } from "react-icons/ai";
+import { BsPersonFill } from "react-icons/bs";
+import { FaCheckCircle, FaTimesCircle, FaHome } from "react-icons/fa";
+import { FaSearch } from "react-icons/fa";
 
 const Allproperties = () => {
   const [properties, setProperties] = useState([]);
- const{loading,setLoading}=use(Authcontext)
+  const { loading, setLoading } = use(Authcontext);
   const [error, setError] = useState(null);
-   const [searchTerm, setSearchTerm] = useState("");
-     const [sortOrder, setSortOrder] = useState("asc"); 
+  const [searchTerm, setSearchTerm] = useState("");
+  const [sortOrder, setSortOrder] = useState("asc");
 
   const navigate = useNavigate();
 
   useEffect(() => {
     const fetchProperties = async () => {
-
-
       try {
-        const response = await fetch("https://dream-home-server-eight.vercel.app/properties/verified");
+        const response = await fetch("http://localhost:3000/properties/verified");
         if (!response.ok) {
           throw new Error(`Failed to fetch properties: ${response.status}`);
         }
@@ -29,16 +31,15 @@ const Allproperties = () => {
         setLoading(false);
       }
     };
-
     fetchProperties();
   }, []);
- 
+
   const extractLowestPrice = (priceRange) => {
     const match = priceRange?.match(/\d+/);
     return match ? parseInt(match[0], 10) : 0;
   };
-  
-   const filteredAndSortedProperties = properties
+
+  const filteredAndSortedProperties = properties
     .filter((property) =>
       property.location?.toLowerCase().includes(searchTerm.toLowerCase())
     )
@@ -49,29 +50,28 @@ const Allproperties = () => {
     });
 
   if (loading) return <p>Loading properties...</p>;
-
   if (error) return <p className="text-red-600">Error: {error}</p>;
-
   if (properties.length === 0) return <p>No verified properties found.</p>;
 
-   return (
+  return (
     <div className="max-w-7xl mx-auto p-4">
-      <h2 className="text-3xl font-bold mb-4 text-black text-center mt-4">All Properties</h2>
+      <h2 className="text-3xl font-bold mb-6 text-center text-gradient-to-r from-[#00B3F3] to-[#F9B233]">
+       <span className="text-[#00B3F3]">All</span> <span className="text-[#F9B233]">Properties</span>
+      </h2>
 
-      
       <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
+         
         <input
           type="text"
           placeholder="Search by location..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full sm:w-1/2 p-2 border border-gray-300 rounded shadow-sm text-black"
+          className="w-full sm:w-1/2 p-2 border border-gray-300 rounded shadow-sm "
         />
-
         <select
           value={sortOrder}
           onChange={(e) => setSortOrder(e.target.value)}
-          className="p-2 border border-gray-300 text-black rounded shadow-sm"
+          className="p-2 border border-gray-300  rounded shadow-sm"
         >
           <option value="asc">Sort by Price: Low to High</option>
           <option value="desc">Sort by Price: High to Low</option>
@@ -85,50 +85,54 @@ const Allproperties = () => {
           {filteredAndSortedProperties.map((property) => (
             <div
               key={property._id}
-              className="border rounded-lg shadow-md overflow-hidden flex flex-col"
+              className=" rounded-lg shadow-md overflow-hidden flex flex-col hover:shadow-xl transition"
             >
               <img
                 src={property.image}
                 alt={property.title}
                 className="w-full h-48 object-cover"
               />
-              <div className="p-4 flex flex-col flex-grow">
-                <h3 className="text-lg font-semibold text-black">{property.title}</h3>
-                <p className="text-gray-600">{property.location}</p>
+              <div className="p-4 flex flex-col flex-grow space-y-2">
+                {/* Property Name */}
+                <h3 className="text-xl font-bold text-[#00B3F3] flex items-center gap-2">
+                  <FaHome /> {property.title}
+                </h3>
 
-                <div className="flex items-center mt-2">
-                  <img
-                    src={property.agentImage || "/default-agent.png"}
-                    alt={property.agentName}
-                    className="w-10 h-10 rounded-full object-cover mr-3"
-                  />
-                  <p className="text-sm font-medium text-black">
-                    Agent Name: {property.agentName}
-                  </p>
-                </div>
-
-                <p className="mt-2 text-sm text-black">
-                  <strong>Status:</strong>{" "}
-                  <span
-                    className={
-                      property.status === "verified"
-                        ? "text-green-600"
-                        : "text-red-600"
-                    }
-                  >
-                    {property.status}
-                  </span>
+                {/* Location */}
+                <p className="flex items-center gap-2 text-[#F9B233]">
+                  <MdLocationOn /> {property.location}
                 </p>
 
-                <p className="mt-1 text-sm font-semibold text-black">
-                  Price: {property.priceRange}
+                {/* Agent */}
+                <p className="text-purple-600 font-medium flex items-center gap-2">
+                  <BsPersonFill /> {property.agentName}
                 </p>
 
+                {/* Status */}
+                <p className="flex items-center gap-2 text-sm">
+                
+                  {property.status === "verified" ? (
+                    <span className="text-green-600 flex items-center gap-1">
+                      <FaCheckCircle /> Verified
+                    </span>
+                  ) : (
+                    <span className="text-red-600 flex items-center gap-1">
+                      <FaTimesCircle /> Not Verified
+                    </span>
+                  )}
+                </p>
+
+                {/* Price */}
+                <p className="flex items-center gap-2 text-black font-semibold">
+                  <AiOutlineDollarCircle /> {property.priceRange}
+                </p>
+
+                {/* Details Button */}
                 <button
                   onClick={() => navigate(`/property/${property._id}`)}
-                  className="mt-auto bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded"
+                  className="mt-auto bg-blue-600 hover:bg-[#F9B233] text-white py-2 px-4 rounded flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  Details
+                  View Details 
                 </button>
               </div>
             </div>

@@ -14,7 +14,7 @@ const Propertydetails = () => {
   const { data: property = {}} = useQuery({
     queryKey: ["property", _id],
     queryFn: async () => {
-      const res = await axios.get(`https://dream-home-server-eight.vercel.app/properties/${_id}`);
+      const res = await axios.get(`http://localhost:3000/properties/${_id}`);
       return res.data;
     },
   });
@@ -22,14 +22,14 @@ const Propertydetails = () => {
   const { data: reviews = [],refetch: refetchReviews } = useQuery({
     queryKey: ["reviews", _id],
     queryFn: async () => {
-      const res = await axios.get(`https://dream-home-server-eight.vercel.app/reviews/${_id}`);
+      const res = await axios.get(`http://localhost:3000/reviews/${_id}`);
       return res.data;
     },
   });
 
   const handleWishlist = async () => {
     try {
-      await axios.post("https://dream-home-server-eight.vercel.app/wishlist", {
+      await axios.post("http://localhost:3000/wishlist", {
         propertyId: _id,
         userEmail: user.email,
         title: property.title,

@@ -5,9 +5,12 @@ import Swal from "sweetalert2";
 import { CiLight } from "react-icons/ci";
 import { MdDarkMode } from "react-icons/md";
 import './Navbar.css'
+
 const Navbar = () => {
   const { user, logOut } = use(Authcontext);
   const navigate = useNavigate();
+
+  // { dark mode }//
     const [theme, setTheme] = useState("light");
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -36,20 +39,20 @@ const Navbar = () => {
 
   const links = (
     <>
-      <li className="font-medium text-md mr-2">
+      <li className="font-bold text-md mr-2 text-[#00B3F3] ">
         <NavLink to="/">Home</NavLink>
       </li>
-      <li className="font-medium text-md  mr-2">
+      <li className="font-bold text-md  mr-2 text-[#00B3F3]">
         <NavLink to="/allproperties"> All properties</NavLink>
       </li>
-      <li className="font-medium text-md  mr-2">
+      <li className="font-bold text-md  mr-2 text-[#00B3F3]">
         <NavLink to="/dashboard"> Dashboard</NavLink>
       </li>
     </>
   );
 
   return (
-    <div className="navbar bg-gray-600 shadow-sm">
+    <div className="navbar p-0 m-0">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -109,9 +112,10 @@ const Navbar = () => {
               )}
             </button>
         </div>
+
         {user && (
-          <div className="avatar ">
-            <div className="ring-primary ring-offset-base-100 w-10 rounded-full ring-2 ring-offset-1 mr-3">
+          <div className="avatar hidden lg:block">
+            <div className="ring-primary ring-offset-base-100 w-10 rounded-full ring-2 ring-offset-1 mr-3 ">
               <img src={user.photoURL} />
             </div>
           </div>
@@ -119,7 +123,7 @@ const Navbar = () => {
 
               {user ? (
             <button
-              className="btn text-white rounded-xl px-4 py-1 bg-black"
+              className="btn text-white rounded-xl px-4 py-1 bg-[#F9B233] text-wh"
               onClick={handleLogout}
             >
               Logout

@@ -10,11 +10,11 @@ const Login = () => {
   const { logIn } = use(Authcontext);
   const navigate = useNavigate();
   const location = useLocation();
-  const from = location.state?.from?.pathname || "/";
+  console.log(location)
+  const from = location.state?.from || "/";
 
   const handelLogin = (e) => {
     e.preventDefault();
-
     const email = e.target.email.value;
     const password = e.target.password.value;
     console.log(email, password);
@@ -29,7 +29,7 @@ const Login = () => {
             email: result.user.email,
             role: "user",
           };
-          fetch("https://dream-home-server-eight.vercel.app/users", {
+          fetch("http://localhost:3000/users", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -51,7 +51,7 @@ const Login = () => {
             timer: 1500,
           });
           e.target.reset();
-          navigate(from, { replace: true });
+          navigate(from);
         }
       })
       .catch((error) => {
@@ -79,7 +79,7 @@ const Login = () => {
             email,
             role: "user",
           };
-          fetch("https://dream-home-server-eight.vercel.app/users", {
+          fetch("http://localhost:3000/users", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -101,7 +101,7 @@ const Login = () => {
             timer: 1500,
           });
 
-          navigate("/");
+          navigate(from);
         }
       })
       .catch((error) => {
@@ -121,7 +121,7 @@ const Login = () => {
 
       <form onSubmit={handelLogin}>
         {/* Email field */}
-        <div className="fieldset bg-base-300 text-black border-base-300 rounded-box w-sm border p-6">
+        <div className="fieldset bg-base-300 border-base-300 rounded-box w-sm border p-6">
           <h2 className="text-3xl font-bold text-center ">Login Now!</h2>
           <label className="label">Email</label>
           <input

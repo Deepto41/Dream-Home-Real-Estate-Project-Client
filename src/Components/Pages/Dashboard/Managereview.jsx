@@ -11,7 +11,7 @@ const Managereview = () => {
   useEffect(() => {
     const fetchReviews = async () => {
       try {
-        const res = await axios.get('https://dream-home-server-eight.vercel.app/reviews');
+        const res = await axios.get('http://localhost:3000/reviews');
         setReviews(res.data);
       } catch (err) {
         console.error('Error fetching reviews:', err);
@@ -35,7 +35,7 @@ const Managereview = () => {
 
     if (confirm.isConfirmed) {
       try {
-        await axios.delete(`https://dream-home-server-eight.vercel.app/reviews/${id}`);
+        await axios.delete(`http://localhost:3000/reviews/${id}`);
         Swal.fire('Deleted!', 'Review has been deleted.', 'success');
 
         // Remove deleted review from state

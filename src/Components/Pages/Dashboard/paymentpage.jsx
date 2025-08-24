@@ -11,7 +11,7 @@ const paymentpage = () => {
   const [offer, setOffer] = useState(null);
 
   useEffect(() => {
-    fetch(`https://dream-home-server-eight.vercel.app/offers/${id}`)
+    fetch(`http://localhost:3000/offers/${id}`)
       .then(res => res.json())
       .then(data => setOffer(data));
   }, [id]);

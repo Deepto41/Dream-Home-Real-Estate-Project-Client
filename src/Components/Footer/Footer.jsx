@@ -3,7 +3,7 @@ import { FaFacebookF, FaLinkedin, FaYoutube } from "react-icons/fa";
 
 const Footer = () => {
   return (
-    <footer className="footer sm:footer-horizontal bg-neutral text-neutral-content p-10">
+    <footer className="footer sm:footer-horizontal bg-neutral text-neutral-content p-2">
       <nav>
         <div className="flex flex-col justify-center items-center">
           <div>
@@ -30,7 +30,7 @@ const Footer = () => {
       </nav>
      <nav>
           <h6 className="footer-title">Follow Us</h6>
-          <div className="grid grid-flow-col gap-4">
+          <div className="grid grid-flow-col gap-4 items-center justify-center">
             <a href="https://www.facebook.com/share/16DsAGWHhJ/" target="blank">
               <FaFacebookF size={25} />
             </a>

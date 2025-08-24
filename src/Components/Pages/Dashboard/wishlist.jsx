@@ -16,7 +16,7 @@ const wishlist = () => {
     queryKey: ["wishlist", user?.email],
     queryFn: async () => {
       const res = await axios.get(
-        `https://dream-home-server-eight.vercel.app/wishlist/${user.email}`
+        `http://localhost:3000/wishlist/${user.email}`
       );
       return res.data;
     },
@@ -25,7 +25,7 @@ const wishlist = () => {
 
   const handleRemove = async (id) => {
     try {
-      await axios.delete(`https://dream-home-server-eight.vercel.app/wishlist/${id}`);
+      await axios.delete(`http://localhost:3000/wishlist/${id}`);
       refetch();
     } catch (error) {
       console.error("Failed to remove wishlist item:", error);

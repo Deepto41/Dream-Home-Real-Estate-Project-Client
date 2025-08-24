@@ -1,10 +1,12 @@
 import React, { use } from 'react';
 import { Authcontext } from '../Context/Authcontext';
-import { Navigate, useLocation } from 'react-router';
+import { Navigate, useLocation} from 'react-router';
 
 const Privateroutes = ({children,allowedRoles}) => {
   const{user,loading, role }=use(Authcontext);
-   const location = useLocation();
+  const location = useLocation();
+ 
+   
 
      if (loading || (user && !role)) {
     return (
@@ -16,7 +18,7 @@ const Privateroutes = ({children,allowedRoles}) => {
 
   
     if (!user || !allowedRoles.includes(role)) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    return <Navigate state={{from:location.pathname}} to="/login" />;
   }
 
     return children;

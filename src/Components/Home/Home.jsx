@@ -7,7 +7,7 @@ import Recentlysoldproperties from './Recentlysoldproperties';
 
 const Home = () => {
     return (
-        <div className='mb-8 mt-4 mx-auto w-11/12'>
+        <div className='mb-8  mx-auto '>
            
             <Slider></Slider>
             <Advertisement></Advertisement>

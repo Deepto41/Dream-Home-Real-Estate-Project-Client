@@ -12,7 +12,7 @@ const Boughtproperties = () => {
     const fetchOffers = async () => {
       if (!user?.email) return;
       try {
-        const res = await axios.get(`https://dream-home-server-eight.vercel.app/offers?email=${user.email}`);
+        const res = await axios.get(`http://localhost:3000/offers?email=${user.email}`);
         setOffers(res.data);
       } catch (err) {
         console.error('Failed to fetch offers:', err);

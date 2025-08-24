@@ -51,7 +51,7 @@ const Authprovider = ({ children }) => {
           email: currentUser.email,
         });
         axios
-          .get(`https://dream-home-server-eight.vercel.app/users/role/${currentUser.email}`)
+          .get(`http://localhost:3000/users/role/${currentUser.email}`)
           .then((res) => {
             setRole(res.data.role);
           })

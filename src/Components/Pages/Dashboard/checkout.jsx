@@ -10,7 +10,7 @@ const Checkout = ({ offer }) => {
 
   useEffect(() => {
     if (offer?.offerAmount) {
-      fetch('https://dream-home-server-eight.vercel.app/create-payment-intent', {
+      fetch('http://localhost:3000/create-payment-intent', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -56,7 +56,7 @@ const Checkout = ({ offer }) => {
       return Swal.fire('Error', confirmError.message, 'error');
     }
     try {
-      const res = await fetch(`https://dream-home-server-eight.vercel.app/offers/${offer._id}/pay`, {
+      const res = await fetch(`http://localhost:3000/offers/${offer._id}/pay`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',

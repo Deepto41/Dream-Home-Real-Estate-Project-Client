@@ -16,7 +16,7 @@ const Myaddedproperties = () => {
     queryKey: ["myProperties", user?.email],
     queryFn: async () => {
       const res = await axios.get(
-        `https://dream-home-server-eight.vercel.app/properties/agent/${user?.email}`
+        `http://localhost:3000/properties/agent/${user?.email}`
       );
       return res.data;
     },
@@ -36,7 +36,7 @@ const Myaddedproperties = () => {
       priceRange: form.priceRange.value,
     };
         try {
-      await axios.put(`https://dream-home-server-eight.vercel.app/properties/${selectedProperty._id}`, updatedProperty);
+      await axios.put(`http://localhost:3000/properties/${selectedProperty._id}`, updatedProperty);
       Swal.fire("Success!", "Property updated successfully", "success");
       setIsModalOpen(false);
       setSelectedProperty(null);
@@ -59,7 +59,7 @@ const Myaddedproperties = () => {
 
     if (result.isConfirmed) {
       try {
-        await axios.delete(`https://dream-home-server-eight.vercel.app/properties/${id}`);
+        await axios.delete(`http://localhost:3000/properties/${id}`);
         Swal.fire("Deleted!", "Property has been deleted.", "success");
         refetch();
       } catch (error) {
@@ -80,7 +80,7 @@ const Myaddedproperties = () => {
 
       try {
         await axios.put(
-          `https://dream-home-server-eight.vercel.app/properties/${selectedProperty._id}`,
+          `http://localhost:3000/properties/${selectedProperty._id}`,
           updatedProperty
         );
         Swal.fire("Success!", "Property updated successfully", "success");
